@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const FIELDS = "input, textarea, select";
 
-/** Zapne na mobilu přichytávání sekcí jen pro /v2 a vypne ho při psaní do formuláře. */
+/** Zapne na mobilu přichytávání sekcí na hlavní stránce a vypne ho při psaní do formuláře. */
 export default function SnapController() {
   useEffect(() => {
     const html = document.documentElement;

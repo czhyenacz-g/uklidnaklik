@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import SectionHeading from "./SectionHeading";
 
 const CLEANING_TYPES = [
   "Generální úklid",
@@ -42,14 +43,14 @@ function validate(f: Fields): Errors {
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-sm font-semibold text-slate-700 mb-1">{label}</label>
+      <label className="block text-[13px] font-bold text-slate-700 mb-1.5">{label}</label>
       {children}
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1.5 text-xs font-semibold text-red-600">{error}</p>}
     </div>
   );
 }
 
-const inputCls = "w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-slate-900/30 focus:border-slate-900 transition";
+const inputCls = "w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 text-slate-900 text-base placeholder:text-slate-400 hover:border-slate-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#3EC1D3]/30 focus:border-[#3EC1D3] transition";
 
 export default function InquiryForm() {
   const [fields, setFields] = useState<Fields>(EMPTY);
@@ -89,17 +90,17 @@ export default function InquiryForm() {
   }
 
   return (
-    <div id="objednavka" className="w-full">
-      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2 text-center lg:text-left">
-        Nezávazná poptávka
-      </h2>
-      <p className="text-slate-800 text-center lg:text-left mb-6 max-w-md mx-auto lg:mx-0">
-        Pošlete nám základní údaje a my se vám ozveme s cenou, termínem a rozsahem úklidu.
-      </p>
+    <div id="objednavka" className="w-full pt-8 lg:pt-0">
+      <SectionHeading
+        align="responsive"
+        eyebrow="Poptávka"
+        title="Nezávazná poptávka"
+        text="Pošlete nám základní údaje a my se vám ozveme s cenou, termínem a rozsahem úklidu."
+      />
 
       {status === "success" ? (
-          <div className="section-card border border-slate-100 p-8 text-center">
-            <div className="text-4xl mb-4">✅</div>
+          <div className="v2-card p-8 text-center">
+            <div className="v2-icon w-16 h-16 text-3xl mx-auto mb-4 !rounded-full">✅</div>
             <p className="font-bold text-slate-900 text-lg mb-1">Poptávka odeslána!</p>
             <p className="text-slate-700">Děkujeme, poptávka byla odeslána. Ozveme se vám co nejdříve.</p>
             <button
@@ -110,7 +111,7 @@ export default function InquiryForm() {
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate className="section-card border border-slate-100 p-6 sm:p-10 space-y-5">
+          <form onSubmit={onSubmit} noValidate className="v2-card p-5 sm:p-8 space-y-4">
 
             {/* Honeypot — hidden from real users */}
             <div className="hidden" aria-hidden="true">
@@ -121,7 +122,7 @@ export default function InquiryForm() {
               <input type="text" className={inputCls} placeholder="Jana Nováková" value={fields.name} onChange={set("name")} autoComplete="name" />
             </Field>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="Telefon" error={errors.phone}>
                 <input type="tel" className={inputCls} placeholder="+420 123 456 789" value={fields.phone} onChange={set("phone")} autoComplete="tel" />
               </Field>
@@ -138,7 +139,7 @@ export default function InquiryForm() {
             </Field>
 
             <Field label="Typ úklidu *" error={errors.type}>
-              <select className={inputCls} value={fields.type} onChange={set("type")}>
+              <select className={`${inputCls} appearance-none bg-[url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2326313F%27 stroke-width=%272.5%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E\")] bg-no-repeat bg-[position:right_1rem_center] pr-10`} value={fields.type} onChange={set("type")}>
                 <option value="">— Vyberte typ —</option>
                 {CLEANING_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
@@ -167,7 +168,7 @@ export default function InquiryForm() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+              className="btn-primary w-full !py-4 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
             >
               {status === "sending" ? "Odesílám…" : "Odeslat poptávku"}
             </button>

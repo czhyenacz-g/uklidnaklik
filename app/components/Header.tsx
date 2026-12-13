@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PhoneIcon } from "./icons";
 
 const NAV_LINKS = [
@@ -13,16 +13,34 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/45 backdrop-blur-sm border-b border-white/60">
-      <div className="page-container px-4 h-14 flex items-center justify-between">
-        <nav className="hidden md:flex items-center gap-6 mx-auto">
+    <header
+      className={[
+        "sticky top-0 z-40 transition-colors duration-300",
+        scrolled || open ? "bg-white/80 backdrop-blur-md shadow-[0_1px_0_rgba(15,23,42,0.08)]" : "bg-white/30 backdrop-blur-sm",
+      ].join(" ")}
+    >
+      <div className="page-container px-4 h-14 flex items-center gap-4">
+        <a href="#uvod" className="flex items-center gap-1.5 font-black tracking-tight text-[#26313F] shrink-0">
+          <span className="text-lg leading-none">✦</span>
+          <span className="text-[15px]">Úklidovka<span className="text-[#1E8FA0]">TopTerka</span></span>
+        </a>
+
+        <nav className="hidden lg:flex items-center gap-1 mx-auto">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+              className="rounded-full px-3 py-1.5 text-sm font-semibold text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-colors"
             >
               {l.label}
             </a>
@@ -31,32 +49,32 @@ export default function Header() {
 
         <a
           href="tel:+420734148215"
-          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-slate-700 text-white text-sm font-bold px-4 py-2 shadow-sm transition hover:bg-slate-800 hover:-translate-y-0.5 shrink-0 ml-auto md:ml-0"
+          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#26313F] text-white text-sm font-bold px-4 py-2 shadow-sm transition hover:bg-[#1F2937] hover:-translate-y-0.5 shrink-0 ml-auto lg:ml-0"
         >
-          <PhoneIcon className="text-white" /> Zavolat
+          <PhoneIcon className="text-white" /> 734 148 215
         </a>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Otevřít menu"
+          aria-label={open ? "Zavřít menu" : "Otevřít menu"}
           aria-expanded={open}
-          className="md:hidden ml-auto flex flex-col gap-1.5 p-2 -mr-2 shrink-0"
+          className="lg:hidden ml-auto sm:ml-0 relative w-10 h-10 -mr-2 shrink-0 rounded-full hover:bg-white/60 transition"
         >
-          <span className="w-6 h-0.5 bg-slate-900 rounded-full" />
-          <span className="w-6 h-0.5 bg-slate-900 rounded-full" />
-          <span className="w-6 h-0.5 bg-slate-900 rounded-full" />
+          <span className={`absolute left-2.5 right-2.5 h-0.5 bg-slate-900 rounded-full transition-all duration-200 ${open ? "top-[19px] rotate-45" : "top-[13px]"}`} />
+          <span className={`absolute left-2.5 right-2.5 top-[19px] h-0.5 bg-slate-900 rounded-full transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
+          <span className={`absolute left-2.5 right-2.5 h-0.5 bg-slate-900 rounded-full transition-all duration-200 ${open ? "top-[19px] -rotate-45" : "top-[25px]"}`} />
         </button>
       </div>
 
       {open && (
-        <nav className="md:hidden border-t border-white/60 bg-white/45 backdrop-blur-sm px-4 py-4 flex flex-col gap-3">
+        <nav className="lg:hidden border-t border-slate-900/5 px-4 pt-2 pb-4 grid grid-cols-2 gap-2">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="text-sm font-semibold text-slate-900"
+              className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-sm active:scale-[0.98] transition"
             >
               {l.label}
             </a>
@@ -64,9 +82,9 @@ export default function Header() {
           <a
             href="tel:+420734148215"
             onClick={() => setOpen(false)}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-700 text-white text-sm font-bold px-5 py-3 mt-1 shadow-sm transition hover:bg-slate-800"
+            className="col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#26313F] text-white text-sm font-bold px-5 py-3.5 mt-1 shadow-sm"
           >
-            <PhoneIcon className="text-white" /> Zavolat
+            <PhoneIcon className="text-white" /> Zavolat 734 148 215
           </a>
         </nav>
       )}

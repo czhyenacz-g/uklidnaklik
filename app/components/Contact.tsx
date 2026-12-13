@@ -1,6 +1,7 @@
 "use client";
 
 import { SheetsContent } from "../../lib/sheets";
+import SectionHeading from "./SectionHeading";
 
 function ContactTile({ icon, label, value, href }: { icon: string; label: string; value: string; href: string }) {
   return (
@@ -8,49 +9,36 @@ function ContactTile({ icon, label, value, href }: { icon: string; label: string
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="flex items-center gap-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 transition hover:shadow-md hover:-translate-y-0.5"
+      className="group flex items-center gap-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 p-3.5 sm:p-4 transition hover:bg-white hover:border-[#3EC1D3]/50 hover:shadow-md hover:-translate-y-0.5"
     >
-      <span className="text-2xl shrink-0">{icon}</span>
-      <span className="min-w-0">
-        <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wide">{label}</span>
-        <span className="block text-sm font-medium text-slate-900 truncate">{value}</span>
+      <span className="v2-icon w-11 h-11 text-xl">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider">{label}</span>
+        <span className="block font-bold text-slate-900 break-all sm:break-normal sm:truncate">{value}</span>
       </span>
+      <span className="text-slate-300 group-hover:text-[#26313F] transition" aria-hidden="true">→</span>
     </a>
   );
 }
 
-function CompanyCard({
-  name, phone, email,
-}: {
-  name: string; web: string; phone: string; instagram: string; email?: string;
-}) {
-  const webClean = "uklidovka-topterka.cz";
-  return (
-    <div className="section-card border border-slate-100 p-6 sm:p-8">
-      <h3 className="font-black text-lg mb-5 text-slate-900 text-center lg:text-left">{name}</h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <ContactTile icon="📞" label="Zavolejte nám" value={phone} href={`tel:${phone.replace(/\s/g, "")}`} />
-        {email && <ContactTile icon="✉️" label="Napište nám" value={email} href={`mailto:${email}`} />}
-        {/* Instagram dočasně skryto */}
-        <ContactTile icon="🌐" label="Web" value={webClean} href={`https://${webClean}`} />
-      </div>
-    </div>
-  );
-}
-
 export default function Contact({ contact }: { contact: SheetsContent["contact"] }) {
+  const webClean = "uklidovka-topterka.cz";
+  const phone = contact.phone ?? "";
   return (
-    <div id="kontakt" className="w-full">
-      <h2 className="text-2xl sm:text-3xl font-black mb-2 text-slate-900 text-center lg:text-left">Kontakt</h2>
-      <p className="text-slate-800 mb-6 text-center lg:text-left">Ozvěte se nám</p>
+    <div id="kontakt" className="w-full pt-8 lg:pt-0 lg:sticky lg:top-20 lg:self-start">
+      <SectionHeading align="responsive" title="Kontakt" text="Ozvěte se nám" />
 
-      <CompanyCard
-        name={contact.name}
-        web={contact.web}
-        phone={contact.phone}
-        instagram={contact.instagram}
-        email={contact.mail}
-      />
+      <div className="v2-card p-5 sm:p-7">
+        <h3 className="font-black text-lg mb-4 text-[#26313F] text-center lg:text-left">{contact.name}</h3>
+        <div className="grid grid-cols-1 gap-2.5">
+          {phone && (
+            <ContactTile icon="📞" label="Zavolejte nám" value={phone} href={`tel:${phone.replace(/\s/g, "")}`} />
+          )}
+          {contact.mail && <ContactTile icon="✉️" label="Napište nám" value={contact.mail} href={`mailto:${contact.mail}`} />}
+          {/* Instagram dočasně skryto */}
+          <ContactTile icon="🌐" label="Web" value={webClean} href={`https://${webClean}`} />
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import SectionHeading from "./SectionHeading";
+
 const SERVICE_ICONS: Record<string, string> = {
   "Generální a pravidelné úklidy": "🧹",
   "Tepování koberců a sedaček": "🛋️",
@@ -9,27 +11,23 @@ const SERVICE_ICONS: Record<string, string> = {
 
 export default function Services({ services }: { services: string[] }) {
   return (
-    <section id="services" className="pt-10 pb-10 sm:pb-20 lg:pt-14 lg:pb-14 px-4 bg-[#3EC1D3]">
+    <section id="services" className="flex-1 flex flex-col justify-center px-4 pt-8 lg:pt-20 lg:pb-10">
       <div className="page-container">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-black text-slate-900">Co pro vás uklidíme</h2>
-        </div>
+        <SectionHeading eyebrow="Služby" title="Co pro vás uklidíme" />
 
-        <div className="section-card p-6 sm:p-10">
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
-            {services.map((item, i) => (
-              <li
-                key={item}
-                className={`flex items-start gap-3 pb-4 sm:pb-0 border-b border-slate-100 sm:border-0 ${i === services.length - 1 ? "border-0" : ""}`}
-              >
-                <span className="shrink-0 w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-lg">
-                  {SERVICE_ICONS[item] ?? "🧼"}
-                </span>
-                <span className="text-slate-700 leading-relaxed pt-1.5">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+          {services.map((item) => (
+            <li
+              key={item}
+              className="v2-card !rounded-2xl sm:!rounded-3xl p-3 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 transition hover:-translate-y-0.5"
+            >
+              <span className="v2-icon w-9 h-9 sm:w-12 sm:h-12 text-lg sm:text-2xl">
+                {SERVICE_ICONS[item] ?? "🧼"}
+              </span>
+              <span className="text-[12.5px] sm:text-base font-semibold text-slate-800 leading-snug">{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
