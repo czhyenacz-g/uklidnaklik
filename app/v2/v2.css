@@ -1,0 +1,67 @@
+/* Styly jen pro /v2 (třídy s prefixem v2-). */
+
+/* Mobil: posun přepíná mezi celými sekcemi. Při psaní do formuláře se
+   přichytávání vypne, aby stránka neskákala pod klávesnicí. */
+@media (max-width: 1023px) {
+  html.v2-snap { scroll-snap-type: y mandatory; }
+  html.v2-snap.v2-snap-off { scroll-snap-type: none; }
+}
+
+/* Kotvy dojedou přesně pod hlavičku (stejně jako přichycené sekce). */
+.v2 [id] { scroll-margin-top: 3.5rem; }
+
+.v2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #26313F;
+}
+
+.v2-card {
+  background: #fff;
+  border-radius: 1.75rem;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 18px 40px -18px rgba(15, 23, 42, 0.28);
+}
+
+.v2-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 0.9rem;
+  background: #E6F7FA;
+  box-shadow: inset 0 0 0 1px rgba(62, 193, 211, 0.25);
+}
+
+/* Vodorovný posun ceníku na mobilu */
+.v2-hscroll {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.v2-hscroll::-webkit-scrollbar { display: none; }
+
+@keyframes v2-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.v2-bob { animation: v2-bob 1.6s ease-in-out infinite; }
+
+@keyframes v2-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+.v2-float { animation: v2-float 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-bob, .v2-float { animation: none; }
+}
