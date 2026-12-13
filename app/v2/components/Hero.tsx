@@ -82,8 +82,18 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-[150px] [@media(max-height:720px)]:max-w-[100px] sm:max-w-xs lg:max-w-sm order-first lg:order-none">
           <div className="v2-card v2-float p-2 sm:p-3">
             <div className="rounded-[1.25rem] overflow-hidden bg-white aspect-square lg:aspect-[4/5] mx-auto flex items-center justify-center">
-              <video autoPlay loop muted playsInline className="h-full w-auto max-w-full object-contain">
-                <source src="/ukl.webm" type="video/webm" />
+              {/* Přehraje se jednou a zůstane stát na posledním snímku (bez loop).
+                  Po konci odebereme autoplay, aby ho prohlížeč (hlavně Safari) po návratu
+                  do obrazu nespustil znovu od začátku. */}
+              <video
+                autoPlay
+                muted
+                playsInline
+                preload="auto"
+                onEnded={(e) => e.currentTarget.removeAttribute("autoplay")}
+                className="h-full w-auto max-w-full object-contain"
+              >
+                <source src="/uklizecka-blocek-v2.webm" type="video/webm" />
               </video>
             </div>
           </div>
