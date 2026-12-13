@@ -31,7 +31,7 @@ export default function Hero() {
 
       <div className="relative page-container grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-14 items-center">
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <span className="v2-eyebrow mb-3 lg:mb-4">✦ {domain}</span>
+          <span className="mb-2 lg:mb-3 text-base sm:text-lg font-bold text-slate-700">{domain}:</span>
 
           <h1 className="text-[1.9rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.12] font-black tracking-tight text-[#26313F]">
             Úklid, na který
@@ -86,12 +86,6 @@ export default function Hero() {
                 <source src="/ukl.webm" type="video/webm" />
               </video>
             </div>
-          </div>
-          <div className="hidden sm:flex absolute -left-6 bottom-8 items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-lg text-xs font-bold text-slate-900">
-            <span className="v2-icon w-7 h-7 text-sm">🧽</span> Férové ceny
-          </div>
-          <div className="hidden sm:flex absolute -right-4 top-8 items-center gap-2 rounded-2xl bg-[#26313F] px-3 py-2 shadow-lg text-xs font-bold text-white">
-            ✨ Čisto do detailu
           </div>
         </div>
       </div>

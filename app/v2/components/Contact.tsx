@@ -26,7 +26,7 @@ export default function Contact({ contact }: { contact: SheetsContent["contact"]
   const phone = contact.phone ?? "";
   return (
     <div id="kontakt" className="w-full pt-8 lg:pt-0 lg:sticky lg:top-20 lg:self-start">
-      <SectionHeading align="responsive" eyebrow="Kontakt" title="Ozvěte se nám" />
+      <SectionHeading align="responsive" title="Kontakt" text="Ozvěte se nám" />
 
       <div className="v2-card p-5 sm:p-7">
         <h3 className="font-black text-lg mb-4 text-[#26313F] text-center lg:text-left">{contact.name}</h3>

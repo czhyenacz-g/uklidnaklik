@@ -88,8 +88,7 @@ export default function PriceList() {
       <div className="page-container">
         <div className="px-4 lg:px-0">
           <SectionHeading
-            eyebrow="Ceník"
-            title="Férové ceny"
+            title="Ceník"
             text="Cenu stálých úklidů nastavíme individuálně dle potřeb klienta."
           />
         </div>

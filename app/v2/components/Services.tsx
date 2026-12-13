@@ -13,7 +13,7 @@ export default function Services({ services }: { services: string[] }) {
   return (
     <section id="services" className="flex-1 flex flex-col justify-center px-4 pt-8 lg:pt-20 lg:pb-10">
       <div className="page-container">
-        <SectionHeading eyebrow="Služby" title="Co pro vás uklidíme" />
+        <SectionHeading title="Co pro vás uklidíme" />
 
         <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {services.map((item) => (

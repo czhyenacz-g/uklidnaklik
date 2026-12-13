@@ -8,7 +8,6 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <div id="jak-to-funguje" className="v2-card p-6 sm:p-8 lg:h-full">
-      <span className="v2-eyebrow !bg-[#E6F7FA] !border-[#3EC1D3]/30 mb-3">Postup</span>
       <h3 className="text-2xl font-black tracking-tight text-[#26313F] mb-6">Jak to funguje?</h3>
       <ol className="relative">
         {STEPS.map((s, i) => (

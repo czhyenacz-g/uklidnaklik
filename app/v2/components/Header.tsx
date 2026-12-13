@@ -5,7 +5,6 @@ import { PhoneIcon } from "./icons";
 
 const NAV_LINKS = [
   { href: "#services", label: "Služby" },
-  { href: "#cenik", label: "Ceník" },
   { href: "#jak-to-funguje", label: "Jak to funguje" },
   { href: "#fotky", label: "Fotky" },
   { href: "#objednavka", label: "Poptávka" },
@@ -31,11 +30,6 @@ export default function Header() {
       ].join(" ")}
     >
       <div className="page-container px-4 h-14 flex items-center gap-4">
-        <a href="#uvod" className="flex items-center gap-1.5 font-black tracking-tight text-[#26313F] shrink-0">
-          <span className="text-lg leading-none">✦</span>
-          <span className="text-[15px]">Úklidovka<span className="text-[#1E8FA0]">TopTerka</span></span>
-        </a>
-
         <nav className="hidden lg:flex items-center gap-1 mx-auto">
           {NAV_LINKS.map((l) => (
             <a
@@ -52,7 +46,7 @@ export default function Header() {
           href="tel:+420734148215"
           className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#26313F] text-white text-sm font-bold px-4 py-2 shadow-sm transition hover:bg-[#1F2937] hover:-translate-y-0.5 shrink-0 ml-auto lg:ml-0"
         >
-          <PhoneIcon className="text-white" /> 734 148 215
+          <PhoneIcon className="text-white" /> Zavolat
         </a>
 
         <button
@@ -85,7 +79,7 @@ export default function Header() {
             onClick={() => setOpen(false)}
             className="col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#26313F] text-white text-sm font-bold px-5 py-3.5 mt-1 shadow-sm"
           >
-            <PhoneIcon className="text-white" /> Zavolat 734 148 215
+            <PhoneIcon className="text-white" /> Zavolat
           </a>
         </nav>
       )}
