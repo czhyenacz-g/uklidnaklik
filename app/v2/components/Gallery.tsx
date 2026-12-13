@@ -25,6 +25,7 @@ export default function Gallery() {
   return (
     <>
       <div id="fotky" className="v2-card p-6 sm:p-8 lg:h-full">
+        <span className="v2-eyebrow !bg-[#E6F7FA] !border-[#3EC1D3]/30 mb-3">Fotky</span>
         <h3 className="text-2xl font-black tracking-tight text-[#26313F] mb-1">Fotky z úklidu</h3>
         <p className="text-slate-500 text-sm mb-5">Ukázka prostředí, čistoty a kvality naší práce.</p>
 

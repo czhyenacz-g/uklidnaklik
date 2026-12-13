@@ -31,7 +31,7 @@ export default function Hero() {
 
       <div className="relative page-container grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-14 items-center">
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <span className="mb-2 lg:mb-3 text-base sm:text-lg font-bold text-slate-700">{domain}:</span>
+          <span className="v2-eyebrow mb-3 lg:mb-4">✦ {domain}</span>
 
           <h1 className="text-[1.9rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.12] font-black tracking-tight text-[#26313F]">
             Úklid, na který

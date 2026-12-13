@@ -93,6 +93,7 @@ export default function InquiryForm() {
     <div id="objednavka" className="w-full pt-8 lg:pt-0">
       <SectionHeading
         align="responsive"
+        eyebrow="Poptávka"
         title="Nezávazná poptávka"
         text="Pošlete nám základní údaje a my se vám ozveme s cenou, termínem a rozsahem úklidu."
       />
