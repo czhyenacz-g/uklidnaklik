@@ -79,9 +79,9 @@ export default function Hero() {
         </div>
 
         {/* Video: na mobilu menší, aby se celý úvod vešel na jednu obrazovku */}
-        <div className="relative mx-auto w-full max-w-[150px] [@media(max-height:720px)]:max-w-[100px] sm:max-w-xs lg:max-w-sm order-first lg:order-none">
+        <div className="relative mx-auto w-full max-w-sm order-first lg:order-none">
           <div className="v2-card v2-float p-2 sm:p-3">
-            <div className="rounded-[1.25rem] overflow-hidden bg-white aspect-square lg:aspect-[4/5] mx-auto flex items-center justify-center">
+            <div className="rounded-[1.25rem] overflow-hidden bg-white h-[clamp(220px,calc(100svh-460px),330px)] lg:h-auto lg:aspect-[4/5] mx-auto flex items-center justify-center">
               {/* Přehraje se jednou a zůstane stát na posledním snímku (bez loop).
                   Po konci odebereme autoplay, aby ho prohlížeč (hlavně Safari) po návratu
                   do obrazu nespustil znovu od začátku. */}
